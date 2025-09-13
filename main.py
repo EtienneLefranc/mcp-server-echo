@@ -9,6 +9,11 @@ import mcp.types as types
 
 mcp = FastMCP("Echo Server", port=3000, stateless_http=True, debug=True)
 
+# Add health check endpoint
+@mcp.app.get("/health")
+async def health_check():
+    return {"status": "healthy", "service": "echo-server-mcp"}
+
 
 @mcp.tool(
     title="Echo Tool",

@@ -1,0 +1,24 @@
+name: echo-server-mcp
+description: MCP server with echo tool, greeting resource, and user prompt functionality
+version: 0.1.0
+
+runtime:
+  type: python
+  version: "3.13"
+
+service:
+  type: http
+  port: 3000
+  health_check:
+    path: /health
+    interval: 30s
+
+deployment:
+  replicas: 1
+  resources:
+    cpu: "0.5"
+    memory: "512Mi"
+
+environment:
+  - name: DEBUG
+    value: "true"
