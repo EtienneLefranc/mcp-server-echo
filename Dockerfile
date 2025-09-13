@@ -13,7 +13,7 @@ COPY main.py ./
 RUN uv sync --frozen
 
 # Expose port
-EXPOSE 3000
+EXPOSE 3001
 
 # Run the application
 CMD ["uv", "run", "main.py"]

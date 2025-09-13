@@ -1,3 +1,4 @@
+
 """
 MCP Server Template
 """
@@ -7,12 +8,7 @@ from pydantic import Field
 
 import mcp.types as types
 
-mcp = FastMCP("Echo Server", port=3000, stateless_http=True, debug=True)
-
-# Add health check endpoint
-@mcp.app.get("/health")
-async def health_check():
-    return {"status": "healthy", "service": "echo-server-mcp"}
+mcp = FastMCP("Echo Server", port=3001, stateless_http=False, debug=True)
 
 
 @mcp.tool(
